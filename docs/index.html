@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اسکیل سایت‌ساز | اول مصاحبه، بعد کد</title>
+<meta name="description" content="اسکیلی برای Claude که قبل از نوشتن کد، نیاز کسب‌وکار شما را می‌پرسد و بعد یک سایت مبتنی بر CMS با Next.js، Prisma و PostgreSQL می‌سازد.">
+<link rel="canonical" href="https://isamirmmd.github.io/site-builder-skill/">
+<meta property="og:title" content="اسکیل سایت‌ساز">
+<meta property="og:description" content="اول مصاحبه، بعد معماری، بعد کد. سایت و CMS تحویل پروداکشن.">
+<meta property="og:type" content="website">
+<style>
+@font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{
+  --bg:#faf8f4;--surface:#fff;--ink:#1b1a17;--muted:#5d5a52;--line:#e4dfd3;
+  --accent:#b4431f;--accent-ink:#fff;--code:#201e1a;--code-ink:#f1ece0;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#171613;--surface:#201e1a;--ink:#f1ece0;--muted:#a7a295;--line:#34312a;--accent:#e0663f;--accent-ink:#171613;--code:#0f0e0c}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.9 Vazirmatn,system-ui,sans-serif}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:60rem;margin-inline:auto;padding-inline:1.25rem}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:1rem}
+.brand{font-weight:700;text-decoration:none;color:var(--ink)}
+nav a{margin-inline-start:1.25rem;color:var(--muted);text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--ink)}
+.hero{padding-block:5rem 4rem}
+h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.4;margin:0 0 1rem;font-weight:700;max-width:22ch}
+.lead{font-size:1.15rem;color:var(--muted);max-width:42rem;margin:0 0 2rem}
+.btn{display:inline-block;padding:.65rem 1.4rem;border-radius:8px;text-decoration:none;font-weight:500;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap}
+section{padding-block:3.5rem;border-top:1px solid var(--line)}
+h2{font-size:1.6rem;margin:0 0 1.25rem;line-height:1.5}
+h3{font-size:1.05rem;margin:0 0 .35rem}
+p{margin:0 0 1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.25rem}
+.card p{margin:0;color:var(--muted);font-size:.97rem;line-height:1.8}
+ol.flow{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;counter-reset:s}
+ol.flow li{counter-increment:s;display:flex;gap:1rem;align-items:baseline;padding:.7rem 0;border-bottom:1px solid var(--line)}
+ol.flow li::before{content:counter(s,persian);min-width:2rem;color:var(--accent);font-weight:700}
+ol.flow b{font-weight:500}
+ol.flow span{color:var(--muted);font-size:.95rem}
+pre{direction:ltr;text-align:left;background:var(--code);color:var(--code-ink);padding:1rem 1.25rem;border-radius:10px;overflow-x:auto;font:400 .9rem/1.7 ui-monospace,Consolas,monospace;margin:0 0 1rem}
+table{width:100%;border-collapse:collapse;font-size:.97rem}
+th,td{text-align:start;padding:.65rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500}
+footer{border-top:1px solid var(--line);padding-block:2rem;color:var(--muted);font-size:.92rem}
+@media (max-width:40rem){.hero{padding-block:3rem 2.5rem}nav a{margin-inline-start:.8rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">اسکیل سایت‌ساز</a>
+    <nav>
+      <a href="#flow">روند کار</a>
+      <a href="#types">انواع سایت</a>
+      <a href="#bundled">اسکیل‌های همراه</a>
+      <a href="#install">نصب</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <div class="hero">
+    <h1>اول مصاحبه، بعد معماری، بعد کد</h1>
+    <p class="lead">اسکیلی برای Claude که کسب‌وکار شما را می‌شناسد و بعد یک سایت مبتنی بر CMS می‌سازد، شبیه وردپرس ولی با Next.js، Prisma و PostgreSQL. تا معماری را تأیید نکنید، کدی نوشته نمی‌شود.</p>
+    <div class="btns">
+      <a class="btn primary" href="#install">نصب اسکیل</a>
+      <a class="btn" href="https://github.com/IsAmirMmd/site-builder-skill">مخزن در گیت‌هاب</a>
+    </div>
+  </div>
+
+  <section id="why">
+    <h2>چرا مصاحبه؟</h2>
+    <p>ساخت چیز اشتباه خیلی گران‌تر از پرسیدن یک سؤال است. انتخاب‌هایی مثل احراز هویت، ساختار دیتابیس، آدرس‌دهی سئو و محل استقرار بعداً سخت برگردانده می‌شوند. برای همین اسکیل سؤال‌ها را یکی‌یکی و بر اساس پاسخ‌های قبلی می‌پرسد، نه با یک پرسشنامهٔ بلند.</p>
+    <div class="grid">
+      <div class="card"><h3>سؤال‌های مرتبط</h3><p>فقط چیزهای مربوط به نوع سایت پرسیده می‌شود؛ برای نمونه‌کار سؤال فروشگاهی نیست.</p></div>
+      <div class="card"><h3>گیت تأیید</h3><p>قبل از پیاده‌سازی، خلاصهٔ معماری نشان داده می‌شود و تا «تأیید» نگویید ادامه نمی‌دهد.</p></div>
+      <div class="card"><h3>نقد تصمیم بد</h3><p>اگر درخواستی امنیت یا سئو را خراب کند، دلیلش را می‌گوید و جایگزین پیشنهاد می‌دهد.</p></div>
+      <div class="card"><h3>بدون بیش‌مهندسی</h3><p>میکروسرویس یا داشبورد درخواست‌نشده اضافه نمی‌شود. ساده‌ترین معماری‌ای که مقیاس‌پذیر باشد.</p></div>
+    </div>
+  </section>
+
+  <section id="flow">
+    <h2>روند کار</h2>
+    <ol class="flow">
+      <li><b>کشف نیاز</b> <span>مصاحبه دربارهٔ نوع سایت، کسب‌وکار و جزئیات</span></li>
+      <li><b>نیازمندی‌ها</b> <span>تبدیل پاسخ‌ها به نیازمندی ساختاریافته</span></li>
+      <li><b>معماری و دیتابیس</b> <span>اپ، بک‌اند، مقصد استقرار و اسکیمای Prisma</span></li>
+      <li><b>سیستم طراحی</b> <span>سبک، رنگ و توکن‌ها از داده‌های واقعی</span></li>
+      <li><b>هسته و سایت</b> <span>احراز هویت، CMS، پنل مدیریت، پنل مشتری، نقش‌ها</span></li>
+      <li><b>فیچرهای نوع سایت</b> <span>مثلاً سفارش‌ها در فروشگاه یا نوبت‌ها در رزرو</span></li>
+      <li><b>بازبینی</b> <span>سئو، امنیت و کارایی با چک‌لیست</span></li>
+      <li><b>تست، بیلد و استقرار</b> <span>Vercel و Neon</span></li>
+    </ol>
+  </section>
+
+  <section id="types">
+    <h2>چه سایت‌هایی؟</h2>
+    <p>فروشگاه اینترنتی، سایت شرکتی، نمونه‌کار، وبلاگ و مجله، رزرو و نوبت‌دهی، رستوران و منوی دیجیتال، SaaS، عضویت، لندینگ، پلتفرم آموزشی، بازارچه و هر مدل سفارشی دیگر. اگر توصیف شما به مدل بهتری بخورد، مثلاً سایت کلینیک یا آگهی املاک، همان را پیشنهاد می‌دهد.</p>
+    <p>هر پروژه پنل مدیریت، پنل مشتری، سئو، امنیت و پشتیبانی از فارسی و انگلیسی با RTL درست دارد.</p>
+  </section>
+
+  <section id="bundled">
+    <h2>اسکیل‌های همراه</h2>
+    <p>سه اسکیل متن‌باز داخل مخزن است تا چیز دیگری نصب نکنید.</p>
+    <table>
+      <thead><tr><th>اسکیل</th><th>کاربرد</th><th>لایسنس</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">UI UX Pro Max</a></td><td>سبک، پالت، فونت و قواعد UX از داده‌های واقعی</td><td>MIT</td></tr>
+        <tr><td><a href="https://github.com/ali2000hos/persian-writing">persian-writing</a></td><td>متن فارسی طبیعی، نیم‌فاصله، RTL و فونت</td><td>MIT</td></tr>
+        <tr><td><a href="https://github.com/heydamir/unslop">unslop</a></td><td>قواعد ساخت رابطی که ماشینی به نظر نرسد</td><td>CC BY 4.0</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="install">
+    <h2>نصب</h2>
+    <p>مخزن را در پوشهٔ اسکیل‌های Claude Code کلون کنید:</p>
+<pre>git clone https://github.com/IsAmirMmd/site-builder-skill.git "$HOME\.claude\skills\ai-website-builder-cms"</pre>
+    <p>بعد کافی است بگویید «می‌خواهم یه فروشگاه آنلاین بسازم». اسکیل خودش فعال می‌شود و مصاحبه را شروع می‌کند.</p>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    unslop از Damir Sokolovsky (@heydamir) با لایسنس CC BY 4.0؛ فونت وزیرمتن با لایسنس SIL OFL. کد و مستندات در <a href="https://github.com/IsAmirMmd/site-builder-skill">گیت‌هاب</a>.
+  </div>
+</footer>
+</body>
+</html>
