@@ -1,107 +1,66 @@
-# اسکیل سایت‌ساز (AI Website Builder / CMS)
+<div align="center">
 
-یک اسکیل برای Claude که به‌جای تولید قالب آماده، مثل یک تیم محصول کامل رفتار می‌کند: اول مصاحبه می‌کند، بعد معماری پیشنهاد می‌دهد، و فقط بعد از تأیید شما شروع به ساخت می‌کند. خروجی یک سایت یا اپ مبتنی بر CMS است، شبیه وردپرس ولی با معماری مدرن: Next.js، Prisma و PostgreSQL.
+# site-builder-skill
 
-🌐 صفحهٔ معرفی: <https://isamirmmd.github.io/site-builder-skill/>
+**Describe your business. Your AI agent interviews you, proposes an architecture, and builds a production-grade website and CMS with Next.js, Prisma and PostgreSQL.**
 
-## چه چیزی می‌سازد؟
+[![GitHub stars](https://img.shields.io/github/stars/IsAmirMmd/site-builder-skill?style=for-the-badge&logo=github&color=f95c4b)](https://github.com/IsAmirMmd/site-builder-skill/stargazers)
+[![License: MIT](https://img.shields.io/github/license/IsAmirMmd/site-builder-skill?style=for-the-badge&color=blue)](LICENSE)
 
-- فروشگاه اینترنتی، سایت شرکتی، نمونه‌کار، وبلاگ و مجله
-- رزرو و نوبت‌دهی، رستوران و منوی دیجیتال، SaaS، عضویت، لندینگ
-- هر نوع سایت سفارشی دیگر که توضیح بدهید
+[Guide](https://isamirmmd.github.io/site-builder-skill/) · [فارسی](README.fa.md)
 
-هر پروژه شامل پنل مدیریت، پنل مشتری، سئو، امنیت و پشتیبانی از فارسی و انگلیسی (با RTL درست) است و برای استقرار روی Vercel و Neon آماده می‌شود.
+Developed by [Nim Byte](https://nimbyte.ir)
 
-## قانون اصلی: اول مصاحبه، بعد کد
+</div>
 
-اسکیل تا وقتی نیازها روشن نشده و شما معماری را تأیید نکرده‌اید، ساختار پروژه نمی‌سازد و فیچر اصلی پیاده نمی‌کند. دلیلش ساده است: ساخت چیز اشتباه خیلی گران‌تر از پرسیدن یک سؤال است و انتخاب‌هایی مثل احراز هویت، ساختار دیتابیس، آدرس‌دهی سئو و محل استقرار بعداً سخت برگردانده می‌شوند.
+A Claude skill that behaves like a product team instead of a template generator. It interviews you first, shows the architecture, and writes code only after you approve it. The result is a CMS-driven site, WordPress-like but modern, with admin panel, customer panel, SEO, security and Persian/English support.
 
-- سؤال‌ها مرحله‌به‌مرحله و یکی‌یکی پرسیده می‌شوند، نه یک پرسشنامهٔ بلند.
-- هر سؤال به پاسخ‌های قبلی وابسته است و چیزی که از قبل معلوم است دوباره پرسیده نمی‌شود.
-- فقط چیزهای مربوط به نوع سایت پرسیده می‌شود.
-
-## روند کار
+## How it works
 
 ```text
-مصاحبه ← تحلیل کسب‌وکار ← پیشنهاد ← تأیید شما
-← معماری ← طراحی ← ساخت ← تست ← بازبینی سئو
-← بازبینی امنیت ← بازبینی کارایی ← استقرار
+Interview → Analyze → Recommend → You approve
+→ Architecture → Design → Build → Test
+→ SEO review → Security review → Performance review → Deploy
 ```
 
-| مرحله | کار |
-|---|---|
-| ۱. کشف نیاز | مصاحبه دربارهٔ نوع سایت، کسب‌وکار و جزئیات مربوط به آن |
-| ۲. نیازمندی‌ها | تبدیل پاسخ‌ها به نیازمندی ساختاریافته |
-| ۳. معماری | معماری اپ، محل بک‌اند و مقصد استقرار |
-| ۴. دیتابیس | اسکیمای Prisma و روابط |
-| ۵. سیستم طراحی | انتخاب سبک، رنگ و توکن‌ها |
-| ۶ و ۷. تجربهٔ کاربری و ساختار | جریان‌های کاربر و چیدمان پوشه‌ها |
-| ۸. هستهٔ پروژه | احراز هویت، دیتابیس، CMS، پنل‌ها، نقش‌ها و تنظیمات |
-| ۹ و ۱۰. سایت و فیچرها | صفحات، محتوا و امکانات مخصوص نوع سایت |
-| ۱۱ تا ۱۳. سئو، امنیت، کارایی | بازبینی با چک‌لیست |
-| ۱۴ تا ۱۶. تست، بیلد، استقرار | بیلد نهایی و استقرار روی Vercel |
+- Questions come one at a time, each based on earlier answers, and only about your site type.
+- Before any major code, you get a summary (type, languages, pages, features, auth, CMS, database, deployment, SEO, security) and a clear "Do you approve it?".
+- After each phase you get a report: what was done, decisions, files, database changes, remaining work.
+- Bad ideas get challenged. No microservices or dashboards nobody asked for.
 
-### گیت تأیید قبل از کدنویسی
+## Site types
 
-قبل از پیاده‌سازی اصلی، خلاصهٔ زیر پر می‌شود و اسکیل می‌پرسد: «این معماری پیشنهادی است، تأیید می‌کنید؟»
+E-commerce, corporate, portfolio, blog/magazine, booking, restaurant/cafe, SaaS, membership, landing page, educational platform, marketplace, news, internal dashboard, personal, service business, or anything custom.
 
-```text
-Project Type / Business / Target Audience / Languages
-Design System / Color Palette / Pages / Features
-Authentication / CMS / Database / ORM / Backend
-Deployment / SEO Strategy / Security Strategy
+## Install
+
+```bash
+git clone https://github.com/IsAmirMmd/site-builder-skill.git ~/.claude/skills/ai-website-builder-cms
 ```
 
-بعد از هر مرحلهٔ مهم هم گزارش پیشرفت می‌دهد: چه شد، چه تصمیم‌هایی گرفته شد، چه فایل‌ها و تغییرات دیتابیسی اضافه شد، ملاحظات امنیتی و سئو، و کارهای باقی‌مانده.
+Then tell Claude what you want, for example *"I want an online store for handmade rugs"*. The skill activates and starts the interview.
 
-## اصول ثابت
+## Bundled skills
 
-- **نقد تصمیم بد:** اگر درخواستی حفرهٔ امنیتی، مشکل جدی سئو یا پیچیدگی بی‌دلیل بسازد، دلیلش را می‌گوید و جایگزین پیشنهاد می‌دهد.
-- **بدون بیش‌مهندسی:** میکروسرویس، کتابخانه یا داشبورد درخواست‌نشده اضافه نمی‌شود.
-- **حذف چیزهای بی‌ربط:** صفحه‌ای مثل بلاگ یا قوانین فقط وقتی ساخته می‌شود که به آن نوع سایت بخورد.
-- **امنیت و سئو از ابتدا:** این دو بخشی از معماری‌اند، نه صیقل آخر کار.
-- **اسرار فقط در متغیرهای محیطی:** هیچ کلیدی کامیت نمی‌شود و پروژه با `.env.example` تحویل می‌شود.
-- **ریپو را بدون اجازه تغییر نمی‌دهد.**
+Three open-source skills live in `vendor/`, so nothing else needs installing.
 
-## اسکیل‌های همراه
-
-سه اسکیل متن‌باز داخل پوشهٔ `vendor/` همراه پروژه است تا بدون نصب چیز دیگری کار کند:
-
-| اسکیل | کاربرد | لایسنس |
+| Skill | For | License |
 |---|---|---|
-| [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | جست‌وجوی سبک، پالت، فونت و قواعد UX از داده‌های واقعی | MIT |
-| [persian-writing](https://github.com/ali2000hos/persian-writing) | متن فارسی طبیعی، املا، نیم‌فاصله، RTL و فونت‌های فارسی | MIT (فونت‌ها SIL OFL) |
-| [unslop](https://github.com/heydamir/unslop) | قواعد ساخت رابطی که «ساخت هوش مصنوعی» به نظر نرسد | CC BY 4.0 |
+| [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Real style, palette, font and UX options | MIT |
+| [persian-writing](https://github.com/ali2000hos/persian-writing) | Natural Persian copy, RTL, fonts | MIT |
+| [unslop](https://github.com/heydamir/unslop) | Craft rules so the UI doesn't look AI-made | CC BY 4.0 |
 
-اگر این سه با هم اختلاف داشته باشند، اولویت با انتخاب صریح شماست؛ بعد از آن در مسائل زبان و RTL، persian-writing تصمیم می‌گیرد. جزئیات در [`references/integrations.md`](references/integrations.md) و منبع و لایسنس هر کدام در [`vendor/README.md`](vendor/README.md) آمده است.
+Sources and changes are listed in [vendor/README.md](vendor/README.md).
 
-## ساختار مخزن
+## Repository
 
 ```text
-SKILL.md              تعریف اسکیل و روند کار
-references/           مرجع هر مرحله
-  discovery.md          مصاحبه و بانک سؤال‌ها
-  stack-and-deploy.md   Next.js، Prisma، Vercel، Neon
-  design-system.md      طراحی، رنگ و دسترس‌پذیری
-  cms-and-seo.md        CMS، سئو، سایت‌مپ، i18n
-  security-and-auth.md  احراز هویت، نقش‌ها، چک‌لیست تهدید
-  ecommerce.md          فروشگاه و سفارش‌ها
-  other-site-types.md   سایر انواع سایت
-  integrations.md       نحوهٔ استفاده از اسکیل‌های همراه
-vendor/               اسکیل‌های متن‌باز همراه
-docs/                 سورس صفحهٔ GitHub Pages
+SKILL.md        the skill and its workflow
+references/     one reference per phase
+vendor/         bundled open-source skills
+docs/           GitHub Pages site
 ```
 
-## نصب
+## License
 
-پوشهٔ این مخزن را به‌عنوان یک اسکیل در Claude Code قرار بدهید:
-
-```powershell
-git clone https://github.com/IsAmirMmd/site-builder-skill.git "$HOME\.claude\skills\ai-website-builder-cms"
-```
-
-بعد از آن کافی است بگویید «می‌خواهم یه فروشگاه آنلاین بسازم» یا کسب‌وکارتان را توضیح بدهید؛ اسکیل خودش فعال می‌شود و مصاحبه را شروع می‌کند.
-
-## لایسنس و اعتبار
-
-اسکیل‌های همراه هر کدام لایسنس خودشان را دارند (فایل `LICENSE` در پوشهٔ هر کدام). unslop با لایسنس CC BY 4.0 منتشر شده و ذکر نام Damir Sokolovsky (@heydamir) در نسخه‌ها و اقتباس‌ها الزامی است.
+[MIT](LICENSE). Bundled skills keep their own licenses. unslop is CC BY 4.0 by Damir Sokolovsky (@heydamir), so keep the credit in copies.
