@@ -7,54 +7,95 @@
 <meta name="description" content="اسکیلی برای Claude که قبل از نوشتن کد، نیاز کسب‌وکار شما را می‌پرسد و بعد یک سایت مبتنی بر CMS با Next.js، Prisma و PostgreSQL می‌سازد.">
 <link rel="canonical" href="https://isamirmmd.github.io/site-builder-skill/">
 <meta property="og:title" content="اسکیل سایت‌ساز">
-<meta property="og:description" content="اول مصاحبه، بعد معماری، بعد کد. سایت و CMS تحویل پروداکشن.">
+<meta property="og:description" content="اول مصاحبه، بعد معماری، بعد کد. سایت و CMS آمادهٔ پروداکشن.">
 <meta property="og:type" content="website">
 <style>
 @font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
 @font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
 :root{
-  --bg:#faf8f4;--surface:#fff;--ink:#1b1a17;--muted:#5d5a52;--line:#e4dfd3;
-  --accent:#b4431f;--accent-ink:#fff;--code:#201e1a;--code-ink:#f1ece0;
+  --bg:#faf8f4;--alt:#f3efe6;--surface:#fff;--ink:#1b1a17;--muted:#5d5a52;--line:#e4dfd3;
+  --accent:#b4431f;--accent-ink:#fff;--accent-soft:#f6e3da;--code:#201e1a;--code-ink:#f1ece0;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#171613;--surface:#201e1a;--ink:#f1ece0;--muted:#a7a295;--line:#34312a;--accent:#e0663f;--accent-ink:#171613;--code:#0f0e0c}
+  :root{--bg:#171613;--alt:#1c1b17;--surface:#232119;--ink:#f1ece0;--muted:#a7a295;--line:#34312a;--accent:#e0663f;--accent-ink:#171613;--accent-soft:#3a2219;--code:#0f0e0c}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.9 Vazirmatn,system-ui,sans-serif}
 a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.wrap{max-width:60rem;margin-inline:auto;padding-inline:1.25rem}
-header{border-bottom:1px solid var(--line)}
-header .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:1rem}
+.wrap{max-width:70rem;margin-inline:auto;padding-inline:1.25rem}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:.8rem}
 .brand{font-weight:700;text-decoration:none;color:var(--ink)}
 nav a{margin-inline-start:1.25rem;color:var(--muted);text-decoration:none;font-size:.95rem}
 nav a:hover{color:var(--ink)}
-.hero{padding-block:5rem 4rem}
-h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.4;margin:0 0 1rem;font-weight:700;max-width:22ch}
-.lead{font-size:1.15rem;color:var(--muted);max-width:42rem;margin:0 0 2rem}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;padding-block:4.5rem}
+h1{font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.45;margin:0 0 1rem;font-weight:700}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:1.12rem;color:var(--muted);margin:0 0 1.75rem}
 .btn{display:inline-block;padding:.65rem 1.4rem;border-radius:8px;text-decoration:none;font-weight:500;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .btns{display:flex;gap:.75rem;flex-wrap:wrap}
-section{padding-block:3.5rem;border-top:1px solid var(--line)}
-h2{font-size:1.6rem;margin:0 0 1.25rem;line-height:1.5}
-h3{font-size:1.05rem;margin:0 0 .35rem}
+.tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem}
+.tag{font-size:.82rem;padding:.1rem .7rem;border:1px solid var(--line);border-radius:99px;color:var(--muted);background:var(--surface);direction:ltr}
+
+/* chat mock */
+.chat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.1rem;display:grid;gap:.7rem;font-size:.95rem;line-height:1.8}
+.chat .bar{display:flex;gap:.4rem;padding-bottom:.6rem;border-bottom:1px solid var(--line)}
+.chat .bar i{width:.65rem;height:.65rem;border-radius:50%;background:var(--line)}
+.msg{padding:.6rem .9rem;border-radius:10px;max-width:92%}
+.msg.u{background:var(--alt);justify-self:start}
+.msg.a{background:var(--accent-soft);justify-self:end}
+.msg small{display:block;color:var(--muted);font-size:.78rem;line-height:1.5;margin-bottom:.15rem}
+
+.stats{border-block:1px solid var(--line);background:var(--alt)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding-block:1.75rem;text-align:center}
+.stats b{display:block;font-size:2rem;line-height:1.3;color:var(--accent)}
+.stats span{color:var(--muted);font-size:.93rem}
+
+section{padding-block:4rem}
+section.alt{background:var(--alt);border-block:1px solid var(--line)}
+.kicker{color:var(--accent);font-weight:500;font-size:.9rem;margin:0 0 .3rem}
+h2{font-size:1.75rem;margin:0 0 .7rem;line-height:1.5}
+.sub{color:var(--muted);max-width:44rem;margin:0 0 2rem}
+h3{font-size:1.05rem;margin:0 0 .3rem;line-height:1.6}
 p{margin:0 0 1rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr));gap:1rem}
+.grid.sm{grid-template-columns:repeat(auto-fit,minmax(11rem,1fr))}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.25rem}
-.card p{margin:0;color:var(--muted);font-size:.97rem;line-height:1.8}
-ol.flow{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;counter-reset:s}
-ol.flow li{counter-increment:s;display:flex;gap:1rem;align-items:baseline;padding:.7rem 0;border-bottom:1px solid var(--line)}
-ol.flow li::before{content:counter(s,persian);min-width:2rem;color:var(--accent);font-weight:700}
-ol.flow b{font-weight:500}
-ol.flow span{color:var(--muted);font-size:.95rem}
-pre{direction:ltr;text-align:left;background:var(--code);color:var(--code-ink);padding:1rem 1.25rem;border-radius:10px;overflow-x:auto;font:400 .9rem/1.7 ui-monospace,Consolas,monospace;margin:0 0 1rem}
-table{width:100%;border-collapse:collapse;font-size:.97rem}
-th,td{text-align:start;padding:.65rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--muted);font-weight:500}
+.card p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.8}
+.card .n{display:inline-block;color:var(--accent);font-weight:700;margin-bottom:.2rem}
+.type{padding:.8rem 1rem;font-weight:500}
+.type small{display:block;color:var(--muted);font-weight:400;font-size:.82rem;line-height:1.6}
+
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;counter-reset:st}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.25rem;counter-increment:st}
+.stage::before{content:counter(st,persian);display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;margin-bottom:.6rem}
+.stage ul{margin:.5rem 0 0;padding-inline-start:1.1rem;color:var(--muted);font-size:.93rem;line-height:1.9}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+pre{direction:ltr;text-align:left;background:var(--code);color:var(--code-ink);padding:1rem 1.25rem;border-radius:10px;overflow-x:auto;font:400 .88rem/1.75 ui-monospace,Consolas,monospace;margin:0 0 1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{direction:ltr;padding:.25rem .85rem;border-radius:8px;background:var(--surface);border:1px solid var(--line);font-size:.9rem}
+ul.check{list-style:none;padding:0;margin:0}
+ul.check li{padding:.45rem 0 .45rem 0;padding-inline-start:1.7rem;position:relative;border-bottom:1px solid var(--line)}
+ul.check li::before{content:"";position:absolute;inset-inline-start:.2rem;top:1.05rem;width:.6rem;height:.6rem;border-radius:2px;background:var(--accent)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.9rem 1.2rem;margin-bottom:.7rem}
+summary{cursor:pointer;font-weight:500}
+details p{margin:.6rem 0 0;color:var(--muted);font-size:.97rem}
+.cta{text-align:center}
+.cta .btns{justify-content:center}
+.cta .sub{margin-inline:auto}
 footer{border-top:1px solid var(--line);padding-block:2rem;color:var(--muted);font-size:.92rem}
-@media (max-width:40rem){.hero{padding-block:3rem 2.5rem}nav a{margin-inline-start:.8rem}}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media (max-width:52rem){
+  .hero,.two{grid-template-columns:1fr}
+  .hero{padding-block:2.5rem}
+  .stats .wrap{grid-template-columns:repeat(2,1fr)}
+  nav a:nth-child(n+4){display:none}
+}
 </style>
 </head>
 <body>
@@ -62,81 +103,193 @@ footer{border-top:1px solid var(--line);padding-block:2rem;color:var(--muted);fo
   <div class="wrap">
     <a class="brand" href="#">اسکیل سایت‌ساز</a>
     <nav>
-      <a href="#flow">روند کار</a>
+      <a href="#why">چرا مصاحبه</a>
       <a href="#types">انواع سایت</a>
-      <a href="#bundled">اسکیل‌های همراه</a>
+      <a href="#flow">روند کار</a>
+      <a href="#features">امکانات</a>
+      <a href="#faq">سؤالات</a>
       <a href="#install">نصب</a>
     </nav>
   </div>
 </header>
 
 <main>
-<div class="wrap">
-  <div class="hero">
-    <h1>اول مصاحبه، بعد معماری، بعد کد</h1>
-    <p class="lead">اسکیلی برای Claude که کسب‌وکار شما را می‌شناسد و بعد یک سایت مبتنی بر CMS می‌سازد، شبیه وردپرس ولی با Next.js، Prisma و PostgreSQL. تا معماری را تأیید نکنید، کدی نوشته نمی‌شود.</p>
+<div class="wrap hero">
+  <div>
+    <h1>اول مصاحبه، بعد معماری، <em>بعد کد</em></h1>
+    <p class="lead">اسکیلی برای Claude که کسب‌وکار شما را می‌شناسد و بعد یک سایت مبتنی بر CMS می‌سازد، شبیه وردپرس ولی با معماری مدرن. تا معماری را تأیید نکنید، کدی نوشته نمی‌شود.</p>
     <div class="btns">
       <a class="btn primary" href="#install">نصب اسکیل</a>
       <a class="btn" href="https://github.com/IsAmirMmd/site-builder-skill">مخزن در گیت‌هاب</a>
     </div>
-  </div>
-
-  <section id="why">
-    <h2>چرا مصاحبه؟</h2>
-    <p>ساخت چیز اشتباه خیلی گران‌تر از پرسیدن یک سؤال است. انتخاب‌هایی مثل احراز هویت، ساختار دیتابیس، آدرس‌دهی سئو و محل استقرار بعداً سخت برگردانده می‌شوند. برای همین اسکیل سؤال‌ها را یکی‌یکی و بر اساس پاسخ‌های قبلی می‌پرسد، نه با یک پرسشنامهٔ بلند.</p>
-    <div class="grid">
-      <div class="card"><h3>سؤال‌های مرتبط</h3><p>فقط چیزهای مربوط به نوع سایت پرسیده می‌شود؛ برای نمونه‌کار سؤال فروشگاهی نیست.</p></div>
-      <div class="card"><h3>گیت تأیید</h3><p>قبل از پیاده‌سازی، خلاصهٔ معماری نشان داده می‌شود و تا «تأیید» نگویید ادامه نمی‌دهد.</p></div>
-      <div class="card"><h3>نقد تصمیم بد</h3><p>اگر درخواستی امنیت یا سئو را خراب کند، دلیلش را می‌گوید و جایگزین پیشنهاد می‌دهد.</p></div>
-      <div class="card"><h3>بدون بیش‌مهندسی</h3><p>میکروسرویس یا داشبورد درخواست‌نشده اضافه نمی‌شود. ساده‌ترین معماری‌ای که مقیاس‌پذیر باشد.</p></div>
+    <div class="tags">
+      <span class="tag">Next.js</span><span class="tag">Prisma</span><span class="tag">PostgreSQL</span><span class="tag">Vercel</span><span class="tag">Neon</span>
     </div>
-  </section>
-
-  <section id="flow">
-    <h2>روند کار</h2>
-    <ol class="flow">
-      <li><b>کشف نیاز</b> <span>مصاحبه دربارهٔ نوع سایت، کسب‌وکار و جزئیات</span></li>
-      <li><b>نیازمندی‌ها</b> <span>تبدیل پاسخ‌ها به نیازمندی ساختاریافته</span></li>
-      <li><b>معماری و دیتابیس</b> <span>اپ، بک‌اند، مقصد استقرار و اسکیمای Prisma</span></li>
-      <li><b>سیستم طراحی</b> <span>سبک، رنگ و توکن‌ها از داده‌های واقعی</span></li>
-      <li><b>هسته و سایت</b> <span>احراز هویت، CMS، پنل مدیریت، پنل مشتری، نقش‌ها</span></li>
-      <li><b>فیچرهای نوع سایت</b> <span>مثلاً سفارش‌ها در فروشگاه یا نوبت‌ها در رزرو</span></li>
-      <li><b>بازبینی</b> <span>سئو، امنیت و کارایی با چک‌لیست</span></li>
-      <li><b>تست، بیلد و استقرار</b> <span>Vercel و Neon</span></li>
-    </ol>
-  </section>
-
-  <section id="types">
-    <h2>چه سایت‌هایی؟</h2>
-    <p>فروشگاه اینترنتی، سایت شرکتی، نمونه‌کار، وبلاگ و مجله، رزرو و نوبت‌دهی، رستوران و منوی دیجیتال، SaaS، عضویت، لندینگ، پلتفرم آموزشی، بازارچه و هر مدل سفارشی دیگر. اگر توصیف شما به مدل بهتری بخورد، مثلاً سایت کلینیک یا آگهی املاک، همان را پیشنهاد می‌دهد.</p>
-    <p>هر پروژه پنل مدیریت، پنل مشتری، سئو، امنیت و پشتیبانی از فارسی و انگلیسی با RTL درست دارد.</p>
-  </section>
-
-  <section id="bundled">
-    <h2>اسکیل‌های همراه</h2>
-    <p>سه اسکیل متن‌باز داخل مخزن است تا چیز دیگری نصب نکنید.</p>
-    <table>
-      <thead><tr><th>اسکیل</th><th>کاربرد</th><th>لایسنس</th></tr></thead>
-      <tbody>
-        <tr><td><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">UI UX Pro Max</a></td><td>سبک، پالت، فونت و قواعد UX از داده‌های واقعی</td><td>MIT</td></tr>
-        <tr><td><a href="https://github.com/ali2000hos/persian-writing">persian-writing</a></td><td>متن فارسی طبیعی، نیم‌فاصله، RTL و فونت</td><td>MIT</td></tr>
-        <tr><td><a href="https://github.com/heydamir/unslop">unslop</a></td><td>قواعد ساخت رابطی که ماشینی به نظر نرسد</td><td>CC BY 4.0</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section id="install">
-    <h2>نصب</h2>
-    <p>مخزن را در پوشهٔ اسکیل‌های Claude Code کلون کنید:</p>
-<pre>git clone https://github.com/IsAmirMmd/site-builder-skill.git "$HOME\.claude\skills\ai-website-builder-cms"</pre>
-    <p>بعد کافی است بگویید «می‌خواهم یه فروشگاه آنلاین بسازم». اسکیل خودش فعال می‌شود و مصاحبه را شروع می‌کند.</p>
-  </section>
+  </div>
+  <div class="chat" aria-label="نمونهٔ گفتگو">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <div class="msg u"><small>شما</small>می‌خوام برای کافه‌ام یه سایت بسازم.</div>
+    <div class="msg a"><small>اسکیل</small>کافه فقط منوی دیجیتال می‌خواد یا سفارش و رزرو میز هم لازم دارید؟</div>
+    <div class="msg u"><small>شما</small>منو و رزرو میز.</div>
+    <div class="msg a"><small>اسکیل</small>مشتری‌ها بیشتر با موبایل می‌آیند یا از جست‌وجوی گوگل؟ جواب شما روی ساختار سئو و پنل رزرو اثر می‌گذارد.</div>
+  </div>
 </div>
+
+<div class="stats">
+  <div class="wrap">
+    <div><b>۱۶</b><span>مرحله از مصاحبه تا استقرار</span></div>
+    <div><b>۱۶+</b><span>نوع سایت پشتیبانی‌شده</span></div>
+    <div><b>۳</b><span>اسکیل متن‌باز همراه</span></div>
+    <div><b>۲</b><span>زبان: فارسی و انگلیسی با RTL</span></div>
+  </div>
+</div>
+
+<section id="why">
+  <div class="wrap">
+    <p class="kicker">قانون اصلی</p>
+    <h2>چرا اول مصاحبه؟</h2>
+    <p class="sub">ساخت چیز اشتباه خیلی گران‌تر از پرسیدن یک سؤال است. انتخاب‌هایی مثل احراز هویت، ساختار دیتابیس، آدرس‌دهی سئو و محل استقرار بعداً سخت برگردانده می‌شوند.</p>
+    <div class="grid">
+      <div class="card"><h3>سؤال‌های مرحله‌ای</h3><p>یکی‌یکی و بر اساس پاسخ‌های قبلی. چیزی که از قبل معلوم است دوباره پرسیده نمی‌شود.</p></div>
+      <div class="card"><h3>فقط سؤال مرتبط</h3><p>برای نمونه‌کار سؤال فروشگاهی نیست و برای سایت معرفی، سؤال رزرو نیست.</p></div>
+      <div class="card"><h3>گیت تأیید</h3><p>قبل از پیاده‌سازی، خلاصهٔ معماری را می‌بینید و تا «تأیید» نگویید ادامه نمی‌دهد.</p></div>
+      <div class="card"><h3>نقد تصمیم بد</h3><p>اگر درخواستی امنیت یا سئو را خراب کند، دلیلش را می‌گوید و جایگزین پیشنهاد می‌دهد.</p></div>
+      <div class="card"><h3>بدون بیش‌مهندسی</h3><p>میکروسرویس، کتابخانه یا داشبورد درخواست‌نشده اضافه نمی‌شود.</p></div>
+      <div class="card"><h3>گزارش بعد از هر مرحله</h3><p>چه شد، چه تصمیمی گرفته شد، چه فایل و تغییر دیتابیسی اضافه شد و چه کاری مانده.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="types" class="alt">
+  <div class="wrap">
+    <p class="kicker">انواع سایت</p>
+    <h2>برای هر کسب‌وکاری</h2>
+    <p class="sub">اگر توصیف شما به مدل بهتری بخورد، مثلاً سایت کلینیک یا آگهی املاک، اسکیل همان را پیشنهاد می‌دهد.</p>
+    <div class="grid sm">
+      <div class="card type">فروشگاه اینترنتی<small>محصول، سفارش، پرداخت</small></div>
+      <div class="card type">سایت شرکتی<small>خدمات، تیم، تماس</small></div>
+      <div class="card type">نمونه‌کار<small>پروژه‌ها و رزومه</small></div>
+      <div class="card type">وبلاگ و مجله<small>مقاله، دسته، نویسنده</small></div>
+      <div class="card type">رزرو و نوبت‌دهی<small>زمان‌بندی و پیگیری</small></div>
+      <div class="card type">رستوران و کافه<small>منوی دیجیتال، رزرو میز</small></div>
+      <div class="card type">SaaS<small>اشتراک و داشبورد</small></div>
+      <div class="card type">عضویت<small>محتوای ویژهٔ اعضا</small></div>
+      <div class="card type">لندینگ<small>یک صفحه با هدف مشخص</small></div>
+      <div class="card type">پلتفرم آموزشی<small>دوره و دانشجو</small></div>
+      <div class="card type">بازارچه<small>چند فروشنده</small></div>
+      <div class="card type">خبری<small>انتشار سریع و آرشیو</small></div>
+      <div class="card type">داشبورد داخلی<small>ابزار تیم</small></div>
+      <div class="card type">شخصی<small>معرفی و محتوا</small></div>
+      <div class="card type">خدماتی<small>سرویس محلی</small></div>
+      <div class="card type">سفارشی<small>هر مدل دیگر</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="flow">
+  <div class="wrap">
+    <p class="kicker">روند کار</p>
+    <h2>از اولین سؤال تا استقرار</h2>
+    <p class="sub">شانزده مرحله در چهار بخش. هر مرحله فقط مرجع مربوط به خودش را باز می‌کند.</p>
+    <div class="stages">
+      <div class="stage"><h3>شناخت</h3><ul><li>کشف نیاز و مصاحبه</li><li>نیازمندی‌های ساختاریافته</li><li>گیت تأیید معماری</li></ul></div>
+      <div class="stage"><h3>طراحی</h3><ul><li>معماری و دیتابیس Prisma</li><li>سیستم طراحی: سبک، رنگ، فونت</li><li>جریان‌های کاربری و ساختار پروژه</li></ul></div>
+      <div class="stage"><h3>ساخت</h3><ul><li>احراز هویت، نقش‌ها، CMS</li><li>پنل مدیریت و پنل مشتری</li><li>صفحات و فیچرهای نوع سایت</li></ul></div>
+      <div class="stage"><h3>تحویل</h3><ul><li>بازبینی سئو، امنیت و کارایی</li><li>تست و بیلد پروداکشن</li><li>استقرار روی Vercel و Neon</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="gate" class="alt">
+  <div class="wrap two">
+    <div>
+      <p class="kicker">گیت تأیید</p>
+      <h2>قبل از کد، همه‌چیز روی میز است</h2>
+      <p class="sub" style="margin-bottom:1rem">وقتی مصاحبه تمام شد، این خلاصه پر می‌شود و اسکیل می‌پرسد: «این معماری پیشنهادی است، تأیید می‌کنید؟» اگر تغییری بخواهید، اصلاح می‌کند و دوباره می‌پرسد.</p>
+      <ul class="check">
+        <li>زبان‌ها، صفحات و فیچرها</li>
+        <li>سبک طراحی و پالت رنگ</li>
+        <li>احراز هویت، CMS، دیتابیس و ORM</li>
+        <li>استراتژی سئو و امنیت</li>
+      </ul>
+    </div>
+    <pre>Project Type:      Restaurant / Cafe
+Target Audience:   Local customers
+Languages:         Persian, English
+Design System:     warm, editorial
+Pages:             Home, Menu, Reserve
+Features:          Digital menu, table booking
+Authentication:    Email + OTP
+CMS:               Built-in, role-based
+Database:          PostgreSQL (Neon)
+ORM:               Prisma
+Deployment:        Vercel
+SEO Strategy:      Local schema, sitemap
+Security:          RBAC, rate limits
+
+Do you approve it?</pre>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <p class="kicker">امکانات</p>
+    <h2>چیزی که تحویل می‌گیرید</h2>
+    <p class="sub">سایتی که شبیه محصول یک تیم حرفه‌ای است، نه یک دموی ماشینی.</p>
+    <div class="grid">
+      <div class="card"><span class="n">CMS</span><h3>مدیریت محتوا</h3><p>انواع محتوا، ویرایشگر متن، کتابخانهٔ رسانه و نظرات، همه از پنل مدیریت.</p></div>
+      <div class="card"><span class="n">Admin</span><h3>پنل مدیریت و مشتری</h3><p>فقط بخش‌هایی که به نوع سایت می‌خورد. بدون صفحهٔ اضافه.</p></div>
+      <div class="card"><span class="n">SEO</span><h3>سئو از روز اول</h3><p>متادیتا، سایت‌مپ، robots، canonical، داده‌های ساختاریافته و Open Graph.</p></div>
+      <div class="card"><span class="n">Security</span><h3>امنیت داخل معماری</h3><p>نقش‌ها، نشست‌ها، مسیر مدیریت، آپلود امن و بازبینی با چک‌لیست تهدید.</p></div>
+      <div class="card"><span class="n">i18n</span><h3>فارسی و انگلیسی</h3><p>RTL درست، فونت وزیرمتن، نیم‌فاصله و متن فارسی طبیعی، نه ترجمهٔ ماشینی.</p></div>
+      <div class="card"><span class="n">Deploy</span><h3>آمادهٔ استقرار</h3><p>مایگریشن، متغیرهای محیطی با <span dir="ltr">.env.example</span> و مستندات اجرا و استقرار.</p></div>
+    </div>
+    <div class="chips" style="margin-top:1.75rem">
+      <span class="chip">TypeScript strict</span><span class="chip">Next.js App Router</span><span class="chip">Prisma</span><span class="chip">PostgreSQL</span><span class="chip">Vercel</span><span class="chip">Neon</span><span class="chip">Cloudflare Workers</span>
+    </div>
+  </div>
+</section>
+
+<section id="bundled" class="alt">
+  <div class="wrap">
+    <p class="kicker">اسکیل‌های همراه</p>
+    <h2>سه اسکیل متن‌باز، داخل خود مخزن</h2>
+    <p class="sub">چیز دیگری نصب نمی‌کنید. اگر با هم اختلاف داشته باشند، اولویت با انتخاب صریح شماست و بعد از آن، در مسائل زبان و RTL، با persian-writing.</p>
+    <div class="grid">
+      <div class="card"><h3><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">UI UX Pro Max</a></h3><p>جست‌وجوی سبک، پالت، فونت و قواعد UX از داده‌های واقعی، نه لیست ساختگی. لایسنس MIT.</p></div>
+      <div class="card"><h3><a href="https://github.com/ali2000hos/persian-writing">persian-writing</a></h3><p>متن فارسی طبیعی، املا، نیم‌فاصله، RTL و فونت‌های فارسی. لایسنس MIT.</p></div>
+      <div class="card"><h3><a href="https://github.com/heydamir/unslop">unslop</a></h3><p>قواعد ساختی که رابط را ماشینی نشان نمی‌دهد: فاصله‌ها، رنگ، آیکن، متن. لایسنس CC BY 4.0.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap" style="max-width:48rem">
+    <p class="kicker">سؤالات پرتکرار</p>
+    <h2>قبل از شروع</h2>
+    <details><summary>اگر کد بلد نباشم چه؟</summary><p>مشکلی نیست. سؤال‌ها دربارهٔ کسب‌وکار و مخاطب شماست، نه فناوری. تصمیم‌های فنی را اسکیل پیشنهاد می‌دهد و دلیلش را می‌گوید.</p></details>
+    <details><summary>می‌توانم وسط کار فیچر اضافه کنم؟</summary><p>بله. اسکیل فیچر را کورکورانه اضافه نمی‌کند؛ اول لازم بودن، اثر روی معماری، سئو، امنیت و کارایی را می‌سنجد و بعد پیاده می‌کند.</p></details>
+    <details><summary>به ریپوی من دست می‌زند؟</summary><p>فقط با اجازهٔ شما. ریپو را حدس نمی‌زند و بدون تأیید چیزی را تغییر نمی‌دهد.</p></details>
+    <details><summary>کلیدها و رمزها کجا نگهداری می‌شوند؟</summary><p>فقط در متغیرهای محیطی. هیچ‌وقت کامیت یا به کلاینت فرستاده نمی‌شوند و پروژه با یک <span dir="ltr">.env.example</span> بدون مقدار واقعی تحویل می‌شود.</p></details>
+    <details><summary>فقط برای سایت فارسی است؟</summary><p>نه، انگلیسی و دوزبانه هم پشتیبانی می‌شود. اما اگر سایت فارسی باشد، متن‌ها از مسیر persian-writing می‌گذرند تا طبیعی و درست‌نویس باشند.</p></details>
+  </div>
+</section>
+
+<section id="install" class="alt cta">
+  <div class="wrap">
+    <p class="kicker">شروع</p>
+    <h2>نصب در یک دستور</h2>
+    <p class="sub">مخزن را در پوشهٔ اسکیل‌های Claude Code کلون کنید. بعد بگویید «می‌خواهم یه فروشگاه آنلاین بسازم» تا مصاحبه شروع شود.</p>
+    <pre style="max-width:46rem;margin-inline:auto 0;margin-inline:auto">git clone https://github.com/IsAmirMmd/site-builder-skill.git "$HOME\.claude\skills\ai-website-builder-cms"</pre>
+    <div class="btns"><a class="btn primary" href="https://github.com/IsAmirMmd/site-builder-skill">مشاهده در گیت‌هاب</a></div>
+  </div>
+</section>
 </main>
 
 <footer>
   <div class="wrap">
-    unslop از Damir Sokolovsky (@heydamir) با لایسنس CC BY 4.0؛ فونت وزیرمتن با لایسنس SIL OFL. کد و مستندات در <a href="https://github.com/IsAmirMmd/site-builder-skill">گیت‌هاب</a>.
+    <span>unslop از Damir Sokolovsky (@heydamir)، CC BY 4.0. فونت وزیرمتن با لایسنس SIL OFL.</span>
+    <a href="https://github.com/IsAmirMmd/site-builder-skill">گیت‌هاب</a>
   </div>
 </footer>
 </body>
