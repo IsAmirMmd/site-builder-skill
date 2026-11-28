@@ -9,6 +9,7 @@
 <meta property="og:title" content="اسکیل سایت‌ساز">
 <meta property="og:description" content="اول مصاحبه، بعد معماری، بعد کد. سایت و CMS آمادهٔ پروداکشن.">
 <meta property="og:type" content="website">
+<script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})()</script>
 <style>
 @font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:Vazirmatn;src:url(fonts/Vazirmatn-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
@@ -17,9 +18,9 @@
   --bg:#0c0c0c;--alt:#111;--surface:#141414;--ink:#f4f4f0;--muted:#9a9a92;--line:#2a2a28;
   --accent:#F95C4B;--accent-ink:#0c0c0c;--accent-soft:#2a1411;--code:#050505;--code-ink:#e8e8e2;
 }
-@media (prefers-color-scheme:light){
-  :root{--bg:#f6f6f2;--alt:#ecece6;--surface:#fff;--ink:#0c0c0c;--muted:#55554f;--line:#d2d2ca;--accent:#d63a29;--accent-ink:#fff;--accent-soft:#fbe0dc;--code:#0c0c0c}
-}
+:root[data-theme="light"]{--bg:#f6f6f2;--alt:#ecece6;--surface:#fff;--ink:#0c0c0c;--muted:#55554f;--line:#d2d2ca;--accent:#d63a29;--accent-ink:#fff;--accent-soft:#fbe0dc;--code:#0c0c0c}
+
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.9 Vazirmatn,system-ui,sans-serif}
@@ -31,6 +32,9 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;paddi
 .brand{font-weight:700;text-decoration:none;color:var(--ink)}
 nav a{margin-inline-start:1.25rem;color:var(--muted);text-decoration:none;font-size:.95rem}
 nav a:hover{color:var(--ink)}
+.hdr{display:flex;align-items:center;gap:1rem}
+#theme{font:inherit;font-size:.88rem;cursor:pointer;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:0;padding:.25rem .8rem}
+#theme:hover{border-color:var(--accent)}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;padding-block:4.5rem}
 h1{font-size:clamp(2.2rem,5.4vw,4rem);line-height:1.35;margin:0 0 1.25rem;font-weight:700;letter-spacing:-.01em}
 h1 em{font-style:normal;color:var(--accent)}
@@ -106,14 +110,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 <header>
   <div class="wrap">
     <a class="brand" href="#">اسکیل سایت‌ساز</a>
-    <nav>
+    <div class="hdr"><nav>
       <a href="#why">چرا مصاحبه</a>
       <a href="#types">انواع سایت</a>
       <a href="#flow">روند کار</a>
       <a href="#features">امکانات</a>
       <a href="#faq">سؤالات</a>
       <a href="#install">نصب</a>
-    </nav>
+    </nav><button id="theme" type="button" aria-label="تعویض تم رنگی"></button></div>
   </div>
 </header>
 
@@ -296,5 +300,6 @@ Do you approve it?</pre>
     <a href="https://github.com/IsAmirMmd/site-builder-skill"><img alt="GitHub stars" src="https://img.shields.io/github/stars/IsAmirMmd/site-builder-skill?style=flat-square&logo=github&color=f95c4b" height="20"></a>
   </div>
 </footer>
+<script>(function(){var r=document.documentElement,b=document.getElementById("theme");function l(){b.textContent=r.dataset.theme==="light"?"تم تیره":"تم روشن"}l();b.addEventListener("click",function(){var t=r.dataset.theme==="light"?"dark":"light";r.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}l()})})()</script>
 </body>
 </html>
